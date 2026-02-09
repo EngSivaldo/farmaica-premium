@@ -1,0 +1,182 @@
+:root {
+  --primary: #007bff;
+  --dark: #121212;
+  --text-muted: #6c757d;
+  --bg-light: #f8fafc;
+  --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #ffffff;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+.fw-800 {
+  font-weight: 800;
+}
+.py-100 {
+  padding: 100px 0;
+}
+
+/* Efeito de Texto Gradiente */
+.text-gradient {
+  background: linear-gradient(90deg, #007bff, #00d4ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Navbar Estilo Apple */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.brand-dot {
+  height: 8px;
+  width: 8px;
+  background: var(--primary);
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+/* Hero Section */
+.hero-section {
+  min-height: 100vh;
+  padding-top: 120px;
+  background: radial-gradient(circle at top right, #f0f7ff, #ffffff);
+}
+
+.badge-premium {
+  background: rgba(0, 123, 255, 0.1);
+  color: var(--primary);
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.rounded-custom {
+  border-radius: 40px;
+}
+
+.hero-image-container {
+  position: relative;
+}
+
+.floating-card {
+  position: absolute;
+  bottom: 30px;
+  left: -20px;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-weight: 600;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Cards de Produto (Venda Visual) */
+.product-card {
+  background: white;
+  border-radius: 25px;
+  padding: 15px;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-premium);
+  border-color: rgba(0, 123, 255, 0.1);
+}
+
+.product-img {
+  height: 250px;
+  background: #f1f5f9;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-img img {
+  max-height: 80%;
+  transition: 0.5s;
+}
+
+.product-card:hover img {
+  transform: scale(1.1);
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.btn-cart {
+  background: var(--dark);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.btn-cart:hover {
+  background: var(--primary);
+}
+
+/* Shimmer Button Effect */
+.btn-shimmer {
+  background: var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: shimmer 4s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
